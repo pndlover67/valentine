@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffe6ea;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        #card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+            position: relative;
+        }
+        .gif-img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            /* Allow the container to grow as the button grows */
+            flex-wrap: wrap; 
+        }
+        button {
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            z-index: 1; /* Start behind the No button */
+        }
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            z-index: 100; /* Force it to stay on top */
+            position: relative;
+        }
+        .hidden { display: none !important; }
+        h1 { color: #d32f2f; font-size: 1.6rem; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+    <div id="card">
+        <div id="question-area">
+            <img src="https://media.tenor.com/al4a1pG1f8YAAAAC/jump-bear.gif" class="gif-img" alt="Asking Bear">
+            <h1>Will you be my Valentine? ❤️</h1>
+            <div class="btn-container">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="success-area" class="hidden">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXF6am8xbHh0eGZ3bmR6eW5pZnd4eGZ3bmR6eW5pZnd4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" class="gif-img" alt="Success Cats">
+            <h1 style="color: #e91e63;">Yay! It's a date! 💋</h1>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionArea = document.getElementById('question-area');
+        const successArea = document.getElementById('success-area');
+
+        let currentFontSize = 16;
+        let currentPaddingY = 10;
+        let currentPaddingX = 20;
+        let noClickCount = 0;
+
+        const phrases = [
+            "No", "Are you sure?", "Really??", "Pwease 🥺", 
+            "Think about it!", "Don't be mean!", "I'll be sad...", 
+            "I'm gonna cry...", "You're breaking my heart", "JUST SAY YES"
+        ];
+
+        noBtn.addEventListener('click', () => {
+            // 1. Manually grow the Yes Button (Slower and more controlled)
+            currentFontSize += 15; 
+            currentPaddingY += 10;
+            currentPaddingX += 15;
+
+            yesBtn.style.fontSize = currentFontSize + 'px';
+            yesBtn.style.padding = `${currentPaddingY}px ${currentPaddingX}px`;
+
+            // 2. Change No Button text
+            if (noClickCount < phrases.length) {
+                noBtn.innerText = phrases[noClickCount];
+                noClickCount++;
+            }
+
+            // 3. Teleport the No button slightly further away each time
+            const moveRange = 50 + (noClickCount * 10);
+            const x = Math.random() * (moveRange * 2) - moveRange;
+            const y = Math.random() * (moveRange * 2) - moveRange;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+            
+            // 4. Final takeover: Only after 10 clicks does the Yes button jump to the front
+            if (noClickCount >= 10) {
+                yesBtn.style.position = "absolute";
+                yesBtn.style.top = "0";
+                yesBtn.style.left = "0";
+                yesBtn.style.width = "100%";
+                yesBtn.style.height = "100%";
+                yesBtn.style.zIndex = "9999";
+                yesBtn.style.borderRadius = "25px";
+                yesBtn.innerText = "CLICK ME ❤️";
+            }
+        });
+
+        yesBtn.addEventListener('click', () => {
+            questionArea.classList.add('hidden');
+            successArea.classList.remove('hidden');
+            document.body.style.backgroundColor = "#ffb3c1";
+        });
+    </script>
+</body>
+</html>
